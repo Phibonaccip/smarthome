@@ -1,0 +1,20 @@
+# Lokale Einstellungen
+.env
+
+# Home Assistant: Laufzeitdaten, Zugangsdaten, Datenbank
+homeassistant/*
+!homeassistant/configuration.yaml
+!homeassistant/automations.yaml
+!homeassistant/scripts.yaml
+!homeassistant/scenes.yaml
+!homeassistant/themes/
+!homeassistant/packages/
+
+# Zigbee2MQTT: enthält Netzwerkschlüssel und Gerätedatenbank
+zigbee2mqtt/data/
+
+# Backups
+backups/
+
+.DS_Store
+bridge.log

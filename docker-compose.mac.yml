@@ -1,0 +1,18 @@
+# MacBook (Docker Desktop / OrbStack)
+#
+# Docker auf macOS kann USB-Geräte NICHT direkt an Container durchreichen.
+# Deshalb stellt ./scripts/mac-serial-bridge.sh den Sonoff-Dongle per TCP
+# bereit (socat), und Zigbee2MQTT verbindet sich über host.docker.internal.
+
+services:
+  homeassistant:
+    ports:
+      - "8123:8123"
+
+  mosquitto:
+    ports:
+      - "127.0.0.1:1883:1883"
+
+  zigbee2mqtt:
+    environment:
+      - ZIGBEE2MQTT_CONFIG_SERIAL_PORT=tcp://host.docker.internal:${MAC_BRIDGE_PORT:-6638}

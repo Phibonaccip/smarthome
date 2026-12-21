@@ -1,0 +1,28 @@
+# Vorlage. ./scripts/setup.sh kopiert sie nach zigbee2mqtt/data/configuration.yaml.
+# Die echte Datei enthält danach den Netzwerkschlüssel und ist per .gitignore
+# vom Repo ausgeschlossen. Serieller Port, Adapter und MQTT-Server kommen aus
+# den Compose-Dateien bzw. der .env.
+version: 4
+
+homeassistant:
+  enabled: true
+
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+
+serial:
+  adapter: ember
+
+frontend:
+  enabled: true
+  port: 8080
+
+advanced:
+  log_level: info
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  # Kanal 15, 20 oder 25 überschneiden sich am wenigsten mit WLAN.
+  # Nach dem Koppeln von Geräten nicht mehr ändern!
+  channel: 25

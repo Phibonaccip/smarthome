@@ -1,0 +1,49 @@
+# Gemeinsame Basis für MacBook und Raspberry Pi.
+# Starten immer zusammen mit dem passenden Override:
+#   Mac: docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d
+#   Pi:  docker compose -f docker-compose.yml -f docker-compose.pi.yml up -d
+# (oder einfach ./scripts/start.sh, das erkennt die Plattform selbst)
+
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:${HA_VERSION:-stable}
+    container_name: homeassistant
+    restart: unless-stopped
+    volumes:
+      - ./homeassistant:/config
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+    depends_on:
+      - mosquitto
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:${Z2M_VERSION:-latest}
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+    ports:
+      # Weboberfläche von Zigbee2MQTT: http://<rechner>:8080
+      - "${Z2M_FRONTEND_PORT:-8080}:8080"
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+      # Werte aus .env überschreiben zigbee2mqtt/data/configuration.yaml
+      - ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER=${ZIGBEE_ADAPTER}
+      - ZIGBEE2MQTT_CONFIG_MQTT_SERVER=mqtt://mosquitto:1883
+    depends_on:
+      - mosquitto
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
