@@ -103,6 +103,27 @@ Home Assistant installiert den Matter Server dabei automatisch.
 4. In der App: **Einstellungen › Geräte & Dienste › Gerät hinzufügen ›
    Matter-Gerät** → QR-Code auf dem TIMMERFLOTTE scannen.
 
+### Falls das iPhone nicht koppeln kann: über das Mac-Bluetooth
+
+So hat es im Dezember 2026 geklappt, als die iPhone-Kopplung immer mit
+„Home konnte keine Verbindung zu diesem Gerät herstellen“ abbrach (der Sensor trat
+dem Thread-Netz zwar bei, das iPhone erreichte ihn danach aber nicht):
+
+1. Apple-Profil **EnableBluetoothCentralMatterClientDeveloperMode** mit der
+   Apple-ID von developer.apple.com laden, unter Systemeinstellungen ›
+   Datenschutz & Sicherheit › Profile installieren, Mac neu starten.
+   Ohne Profil blockiert macOS Matter-Bluetooth („The specified UUID is not
+   allowed for this operation“).
+2. Vorübergehend einen Matter-Controller auf dem Mac (matter.js per npm in
+   eigenem Ordner) starten, den Sensor mit seinem 11-stelligen Code per
+   Bluetooth koppeln und dabei das Thread-Dataset von Home Assistant
+   (Einstellungen › Thread) mitgeben. macOS muss dem Programm Zugriff aufs
+   lokale Netzwerk erlauben.
+3. Am Mac ein Kopplungsfenster öffnen und den Sensor damit in Home Assistant
+   (Matter › Gerät hinzufügen mit Code) übernehmen.
+4. Mac-Kopplung vom Sensor entfernen, Hilfsprogramm löschen. Das Profil kann
+   danach wieder weg.
+
 ## 8. Mac wach halten
 
 Systemeinstellungen › Batterie (bzw. Energie) › „Automatischen Ruhezustand
