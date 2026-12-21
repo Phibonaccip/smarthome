@@ -9,6 +9,10 @@ MacBook und später mit denselben Dateien auf einem Raspberry Pi.
 | Zigbee2MQTT | spricht mit dem Sonoff-Dongle und den Zigbee-Geräten | http://localhost:8080 |
 | Mosquitto | MQTT-Broker, verbindet Zigbee2MQTT und Home Assistant | nur intern |
 
+> **Thread/Matter (z. B. IKEA TIMMERFLOTTE):** Das geht im Docker-Stack auf dem
+> Mac nicht zuverlässig. Dafür gibt es eine eigene Anleitung mit Home Assistant
+> OS in einer VM: [docs/thread-auf-dem-mac.md](docs/thread-auf-dem-mac.md)
+
 ## Welcher Adapter-Typ?
 
 In `.env` muss `ZIGBEE_ADAPTER` zum Chip im Dongle passen (Modell steht auf dem Stick):
