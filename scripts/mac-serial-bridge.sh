@@ -17,5 +17,7 @@ fi
 command -v socat >/dev/null || { echo "socat fehlt: brew install socat"; exit 1; }
 
 echo "Bridge: $MAC_SERIAL_PORT ($BAUD Baud) → tcp://0.0.0.0:$PORT"
+# macOS-socat kennt keine "b115200"-Optionen, die Baudrate geht dort über
+# ispeed/ospeed. clocal=1 ignoriert Modem-Steuerleitungen, Flusskontrolle bleibt aus.
 exec socat -d TCP-LISTEN:"$PORT",reuseaddr,fork,nodelay \
-  FILE:"$MAC_SERIAL_PORT",raw,echo=0,b"$BAUD",crtscts=0
+  OPEN:"$MAC_SERIAL_PORT",rawer,ispeed="$BAUD",ospeed="$BAUD",clocal=1,crtscts=0
