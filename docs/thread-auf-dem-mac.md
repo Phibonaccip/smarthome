@@ -48,6 +48,8 @@ cd ~/Downloads && xz -d haos_generic-aarch64-*.qcow2.xz
 
 1. UTM → **Neue virtuelle Maschine** → **Virtualisieren** → **Andere**.
 2. Kein Boot-Image auswählen („Überspringen“). 4 GB RAM, 2 CPU-Kerne.
+   **Display aktiviert lassen** und unter QEMU › USB die USB-Freigabe einschalten,
+   sonst fehlt später das USB-Symbol.
 3. Vor dem Fertigstellen **„VM-Einstellungen öffnen“** anhaken.
 4. In den Einstellungen:
    - **Netzwerk:** Modus **Bridged (Erweitert)**, Schnittstelle = dein
@@ -56,7 +58,8 @@ cd ~/Downloads && xz -d haos_generic-aarch64-*.qcow2.xz
      **Neu → Importieren** und die entpackte `.qcow2` wählen.
      Danach die Größe auf **32 GB** erhöhen.
 5. Speichern und VM starten. Nach 1–3 Minuten ist Home Assistant unter
-   http://homeassistant.local:8123 erreichbar → Konto anlegen.
+   http://homeassistant.local:8123 erreichbar → Konto anlegen. Neuere Versionen
+   laufen danach auf Port 80, also http://homeassistant.local ohne Port.
 
 ## 4. Dongle an die VM geben
 
@@ -71,7 +74,9 @@ In Home Assistant prüfen: **Einstellungen › System › Hardware › Alle Hard
    **OpenThread Border Router** installieren.
 2. Reiter **Konfiguration**:
    - Gerät: der Sonoff-Dongle
-   - Baudrate: **460800**
+   - Baudrate: **115200** (so antwortete die Sonoff-RCP-Firmware im Dez. 2026 auf dem
+     MG24; Sonoff nennt teils 460800. Wenn der Border Router keine Antwort bekommt,
+     den anderen Wert probieren.)
    - Hardware-Flusskontrolle: **aus**
 3. Reiter **Info**: „Beim Start starten“ und „Watchdog“ an → **Starten**.
 4. Unter **Einstellungen › Geräte & Dienste** die Integrationen
@@ -118,4 +123,7 @@ fertig. Thread-Netz und Geräte bleiben erhalten.
 - **Kopplung bleibt hängen:** Thread-Zugangsdaten am Handy neu
   synchronisieren, Gerät zurücksetzen, nochmal versuchen. IPv6 im Router
   (z. B. FRITZ!Box: Heimnetz › Netzwerk › IPv6) eingeschaltet lassen.
-- **Dongle fehlt in HA:** in UTM erneut übers USB-Symbol verbinden.
+- **Dongle fehlt in HA:** in UTM erneut übers USB-Symbol verbinden (nach jedem
+  VM-Neustart nötig). Vorher den Flasher-Tab in Chrome schließen.
+- **Border Router startet immer neu:** Firmware prüfen. Antwortet der Stick noch
+  im Zigbee-Protokoll, hat das Flashen nicht gegriffen → erneut OpenThread RCP flashen.
