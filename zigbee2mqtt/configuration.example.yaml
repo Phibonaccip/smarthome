@@ -13,6 +13,8 @@ mqtt:
 
 serial:
   adapter: ember
+  baudrate: 115200
+  rtscts: false
 
 frontend:
   enabled: true
