@@ -13,6 +13,25 @@ MacBook und später mit denselben Dateien auf einem Raspberry Pi.
 > Mac nicht zuverlässig. Dafür gibt es eine eigene Anleitung mit Home Assistant
 > OS in einer VM: [docs/thread-auf-dem-mac.md](docs/thread-auf-dem-mac.md)
 
+## Smarthome starten (Home Assistant OS in UTM)
+
+Der Thread/Matter-Server läuft als UTM-VM „Home Assistant“. Zum Starten im
+Finder auf **`Smarthome starten.command`** im Repo-Ordner doppelklicken, oder im
+Terminal:
+
+```bash
+./scripts/ha-vm-start.sh
+```
+
+Das Skript öffnet UTM, startet die VM, reicht den Sonoff-Dongle durch, wartet,
+bis Home Assistant unter http://homeassistant.local antwortet, und startet den
+OpenThread Border Router. Hängt der Dongle nach einem Mac-Neustart, startet es
+die VM einmal sauber neu. Man kann es jederzeit erneut aufrufen; eine laufende
+VM bleibt unangetastet.
+
+Beim ersten Doppelklick fragt macOS eventuell, ob das Terminal UTM steuern
+darf: **OK** wählen.
+
 ## Welcher Adapter-Typ?
 
 In `.env` muss `ZIGBEE_ADAPTER` zum Chip im Dongle passen (Modell steht auf dem Stick):
